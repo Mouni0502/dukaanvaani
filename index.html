@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DukaanVaani</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛒 DukaanVaani</h1>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="te">తెలుగు</option>
+    </select>
+  </header>
+
+  <main>
+    <section id="home" class="screen">
+      <div class="card total"><span data-t="revenue"></span><strong id="revenue">₹0</strong></div>
+      <button id="mic" aria-label="Microphone">🎤</button>
+      <p id="status" aria-live="polite"></p>
+      <p id="heard"></p>
+      <p id="reply" class="card" aria-live="polite"></p>
+      <div id="confirm" hidden>
+        <button id="yes" data-t="yes"></button>
+        <button id="no" data-t="no"></button>
+      </div>
+      <form id="typed">
+        <input id="text" autocomplete="off">
+        <button data-t="send"></button>
+      </form>
+      <p class="hint" id="example"></p>
+      <h2 data-t="low"></h2>
+      <ul id="lowList"></ul>
+      <h2 data-t="recent"></h2>
+      <ul id="recent"></ul>
+    </section>
+
+    <section id="stock" class="screen" hidden>
+      <h2 data-t="stock"></h2>
+      <ul id="stockList"></ul>
+      <button id="reset" data-t="reset"></button>
+    </section>
+
+    <section id="history" class="screen" hidden>
+      <h2 data-t="history"></h2>
+      <ul id="historyList"></ul>
+    </section>
+  </main>
+
+  <nav>
+    <button data-screen="home" class="active">🏠 <span data-t="home"></span></button>
+    <button data-screen="stock">📦 <span data-t="stock"></span></button>
+    <button data-screen="history">🧾 <span data-t="history"></span></button>
+  </nav>
+
+  <script src="parser.js"></script>
+  <script src="text.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
