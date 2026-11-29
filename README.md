@@ -20,6 +20,12 @@ Open http://localhost:8080. No API keys are needed.
 Then say "yes". Also try: "What are today's total sales?", "How much rice is left?",
 "Add 20 rice packets to stock", "Undo the last sale".
 
+## Products and language
+
+16 grocery products are preloaded. First use shows three large language buttons. Replies follow
+the script that is heard or typed. The picker returns after two sentences are not understood.
+The phone cannot reliably detect a spoken language by itself, so listening uses the selected one.
+
 ## How it works
 
 1. The browser's Web Speech API turns speech into text.

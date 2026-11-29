@@ -27,3 +27,7 @@ li.warn { background: #ffe0b2; font-weight: 700; }
 nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 6px; padding: 8px; background: #eee; }
 nav button { flex: 1; font-size: 15px; }
 nav button.active { background: #0b5d1e; color: #fff; }
+#picker { position: fixed; inset: 0; z-index: 10; background: #fff; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 24px; }
+#picker[hidden] { display: none; }
+#picker button { font-size: 36px; padding: 26px; }
+#picker small { display: block; font-size: 18px; font-weight: 400; }

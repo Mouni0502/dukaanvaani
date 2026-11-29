@@ -1,15 +1,22 @@
 // Shop data, conversation flow, voice and screens.
 const KEY = 'dukaanvaani-v1';
 const $ = (id) => document.getElementById(id);
-const fresh = () => ({ lang: 'en', stock: { rice: 50, sugar: 30, oil: 20, soap: 4 }, sales: [] });
+const START_STOCK = { rice: 50, sugar: 30, oil: 20, soap: 4, atta: 25, dal: 25, salt: 40, tea: 20, milk: 30, biscuit: 60, egg: 60, chilli: 20, turmeric: 20, shampoo: 40, toothpaste: 15, detergent: 3 };
+// Start in the phone's language when it is Hindi or Telugu.
+const phoneLang = () => (navigator.languages || []).map((l) => l.slice(0, 2)).find((l) => TEXT[l]) || 'en';
+const fresh = () => ({ lang: phoneLang(), chosen: false, stock: { ...START_STOCK }, sales: [] });
 
 let data = load();
 let pending = null; // question waiting for an answer
+let misses = 0; // sentences in a row that were not understood
 
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
-    if (saved && saved.stock && Array.isArray(saved.sales) && TEXT[saved.lang]) return saved;
+    if (saved && saved.stock && Array.isArray(saved.sales) && TEXT[saved.lang]) {
+      saved.stock = { ...START_STOCK, ...saved.stock }; // add newly introduced products
+      return saved;
+    }
   } catch (e) { /* storage blocked or damaged: start fresh */ }
   return fresh();
 }
@@ -117,13 +124,49 @@ function answerPending(result) {
   return false; // a new command replaces the old question
 }
 
-function handle(text) {
+// Replies in the language whose script was heard or typed.
+function detectLanguage(text, result) {
+  const lang = /[\u0C00-\u0C7F]/.test(text) ? 'te' : /[\u0900-\u097F]/.test(text) ? 'hi' : /[a-z]{2}/i.test(text) ? 'en' : null;
+  if (lang && lang !== data.lang && (result.intent !== 'unknown' || result.product)) {
+    data.lang = lang;
+    save();
+  }
+}
+
+// Large buttons, each in its own script, so no reading of English is needed.
+function showPicker(show) {
+  $('picker').hidden = !show;
+}
+
+function chooseLanguage(lang) {
+  data.lang = lang;
+  data.chosen = true;
+  misses = 0;
+  showPicker(false);
+  save();
+  $('heard').textContent = '';
+  say(pending ? t().sayAgain : t().ready);
+}
+
+// The phone offers several guesses. Take the first one that makes sense.
+function bestGuess(guesses) {
+  const useful = (text) => {
+    const r = Parser.parse(text, Object.keys(data.stock));
+    if (pending) return r.intent === 'yes' || r.intent === 'no' || r.numbers.length > 0 || r.product;
+    return r.intent !== 'unknown' && (!['sale', 'add'].includes(r.intent) || r.product);
+  };
+  return guesses.find(useful) || guesses[0];
+}
+
+function handle(text, fromButton) {
   $('heard').textContent = '“' + text + '”';
   $('status').textContent = t().processing;
   const result = Parser.parse(text, Object.keys(data.stock));
-  if (pending && answerPending(result)) return;
+  if (!fromButton) detectLanguage(text, result);
+  if (pending && answerPending(result)) { misses = 0; return; }
   const waiting = pending;
   pending = null;
+  if (result.intent !== 'unknown') misses = 0;
   if (result.intent === 'sale' || result.intent === 'add') return prepare(result);
   if (result.intent === 'total') return say(fill('total', { amount: todayTotal() }));
   if (result.intent === 'stock') {
@@ -138,6 +181,8 @@ function handle(text) {
   }
   pending = waiting;
   say(fill('unknown'));
+  misses += 1;
+  if (misses >= 2) showPicker(true);
 }
 
 function listen() {
@@ -146,9 +191,10 @@ function listen() {
   if (window.speechSynthesis) speechSynthesis.cancel();
   const recognition = new Recognition();
   recognition.lang = t().code;
+  recognition.maxAlternatives = 5;
   const done = () => { $('mic').classList.remove('listening'); $('mic').disabled = false; };
   let heard = false;
-  recognition.onresult = (event) => { heard = true; handle(event.results[0][0].transcript); };
+  recognition.onresult = (event) => { heard = true; handle(bestGuess(Array.from(event.results[0], (r) => r.transcript))); };
   recognition.onerror = () => { heard = true; done(); say(t().noVoice); };
   recognition.onend = () => { done(); if (!heard) $('status').textContent = t().ready; };
   $('mic').classList.add('listening');
@@ -189,8 +235,11 @@ function render() {
 }
 
 $('mic').onclick = listen;
-$('yes').onclick = () => handle('yes');
-$('no').onclick = () => handle('no');
+$('yes').onclick = () => handle('yes', true);
+$('no').onclick = () => handle('no', true);
+document.querySelectorAll('#picker button').forEach((button) => {
+  button.onclick = () => chooseLanguage(button.dataset.lang);
+});
 $('typed').onsubmit = (event) => {
   event.preventDefault();
   const text = $('text').value.trim();
@@ -199,6 +248,7 @@ $('typed').onsubmit = (event) => {
 };
 $('lang').onchange = (event) => {
   data.lang = event.target.value;
+  data.chosen = true;
   pending = null;
   save();
   $('heard').textContent = '';
@@ -208,7 +258,7 @@ $('lang').onchange = (event) => {
 };
 $('reset').onclick = () => {
   if (!window.confirm(t().reset + '?')) return;
-  data = Object.assign(fresh(), { lang: data.lang });
+  data = Object.assign(fresh(), { lang: data.lang, chosen: true });
   pending = null;
   $('heard').textContent = '';
   $('reply').textContent = t().ready;
@@ -224,3 +274,4 @@ document.querySelectorAll('nav button').forEach((button) => {
 
 render();
 $('reply').textContent = t().ready;
+showPicker(!data.chosen);

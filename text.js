@@ -1,7 +1,7 @@
 // Screen labels and spoken replies. {x} is replaced with a value.
 const TEXT = {
   en: {
-    code: 'en-IN', home: 'Home', stock: 'Stock', history: 'History', revenue: "Today's sales",
+    sayAgain: 'Please say it again.', code: 'en-IN', home: 'Home', stock: 'Stock', history: 'History', revenue: "Today's sales",
     yes: '✅ Yes', no: '❌ No', send: 'Send', low: 'Low stock', recent: 'Last sales', reset: 'Reset demo',
     ready: 'Tap the mic and speak', listening: '🔴 Listening...', processing: 'Processing...', saved: '✅ Saved',
     type: 'Or type here', noVoice: 'Voice is not working. Please type.', example: 'Try: I sold five rice packets for 250 rupees',
@@ -12,10 +12,10 @@ const TEXT = {
     newItem: '{item} is not in stock. Add this product?', needStock: 'How many {item} are in the shop now?', created: '{item} added.',
     cancelled: 'Cancelled. Nothing saved.', noSale: 'There is no sale to undo.', unknown: 'I did not understand. Please say it again.',
     sayYes: 'Please say yes or no.', whole: 'Please use whole numbers above zero.', empty: 'Nothing yet',
-    items: { rice: 'rice packets', sugar: 'sugar packets', oil: 'oil bottles', soap: 'soap bars' },
+    items: { rice: 'rice packets', sugar: 'sugar packets', oil: 'oil bottles', soap: 'soap bars', atta: 'atta packets', dal: 'dal packets', salt: 'salt packets', tea: 'tea packets', milk: 'milk packets', biscuit: 'biscuit packets', egg: 'eggs', chilli: 'chilli powder packets', turmeric: 'turmeric packets', shampoo: 'shampoo sachets', toothpaste: 'toothpaste tubes', detergent: 'detergent packets' },
   },
   hi: {
-    code: 'hi-IN', home: 'होम', stock: 'स्टॉक', history: 'इतिहास', revenue: 'आज की बिक्री',
+    sayAgain: 'फिर से बोलें।', code: 'hi-IN', home: 'होम', stock: 'स्टॉक', history: 'इतिहास', revenue: 'आज की बिक्री',
     yes: '✅ हाँ', no: '❌ नहीं', send: 'भेजें', low: 'कम स्टॉक', recent: 'पिछली बिक्री', reset: 'डेमो रीसेट',
     ready: 'माइक दबाकर बोलें', listening: '🔴 सुन रहा है...', processing: 'समझ रहा है...', saved: '✅ सेव हुआ',
     type: 'या यहाँ लिखें', noVoice: 'आवाज़ काम नहीं कर रही। कृपया लिखें।', example: 'बोलें: पांच चावल पैकेट 250 रुपये में बेचे',
@@ -26,10 +26,10 @@ const TEXT = {
     newItem: '{item} स्टॉक में नहीं है। जोड़ें?', needStock: 'दुकान में अभी कितने {item} हैं?', created: '{item} जोड़ा गया।',
     cancelled: 'रद्द किया। कुछ सेव नहीं हुआ।', noSale: 'हटाने के लिए कोई बिक्री नहीं है।', unknown: 'समझ नहीं आया। फिर से बोलें।',
     sayYes: 'हाँ या नहीं बोलें।', whole: 'शून्य से बड़ी पूरी संख्या बोलें।', empty: 'अभी कुछ नहीं',
-    items: { rice: 'चावल पैकेट', sugar: 'चीनी पैकेट', oil: 'तेल बोतल', soap: 'साबुन' },
+    items: { rice: 'चावल पैकेट', sugar: 'चीनी पैकेट', oil: 'तेल बोतल', soap: 'साबुन', atta: 'आटा पैकेट', dal: 'दाल पैकेट', salt: 'नमक पैकेट', tea: 'चाय पैकेट', milk: 'दूध पैकेट', biscuit: 'बिस्कुट पैकेट', egg: 'अंडे', chilli: 'मिर्च पाउडर पैकेट', turmeric: 'हल्दी पैकेट', shampoo: 'शैम्पू पाउच', toothpaste: 'टूथपेस्ट', detergent: 'डिटर्जेंट पैकेट' },
   },
   te: {
-    code: 'te-IN', home: 'హోమ్', stock: 'స్టాక్', history: 'చరిత్ర', revenue: 'ఈ రోజు అమ్మకాలు',
+    sayAgain: 'మళ్ళీ చెప్పండి.', code: 'te-IN', home: 'హోమ్', stock: 'స్టాక్', history: 'చరిత్ర', revenue: 'ఈ రోజు అమ్మకాలు',
     yes: '✅ అవును', no: '❌ వద్దు', send: 'పంపు', low: 'తక్కువ స్టాక్', recent: 'చివరి అమ్మకాలు', reset: 'డెమో రీసెట్',
     ready: 'మైక్ నొక్కి మాట్లాడండి', listening: '🔴 వింటున్నాను...', processing: 'అర్థం చేసుకుంటున్నాను...', saved: '✅ సేవ్ అయింది',
     type: 'లేదా ఇక్కడ టైప్ చేయండి', noVoice: 'వాయిస్ పని చేయడం లేదు. టైప్ చేయండి.', example: 'చెప్పండి: ఐదు బియ్యం ప్యాకెట్లు 250 రూపాయలకు అమ్మాను',
@@ -40,6 +40,6 @@ const TEXT = {
     newItem: '{item} స్టాక్‌లో లేదు. చేర్చాలా?', needStock: 'షాపులో ఇప్పుడు ఎన్ని {item} ఉన్నాయి?', created: '{item} చేర్చాను.',
     cancelled: 'రద్దు చేశాను. ఏదీ సేవ్ కాలేదు.', noSale: 'తీసేయడానికి అమ్మకం లేదు.', unknown: 'అర్థం కాలేదు. మళ్ళీ చెప్పండి.',
     sayYes: 'అవును లేదా వద్దు చెప్పండి.', whole: 'సున్నా కంటే పెద్ద పూర్ణ సంఖ్య చెప్పండి.', empty: 'ఇంకా ఏమీ లేదు',
-    items: { rice: 'బియ్యం ప్యాకెట్లు', sugar: 'చక్కెర ప్యాకెట్లు', oil: 'నూనె బాటిళ్లు', soap: 'సబ్బులు' },
+    items: { rice: 'బియ్యం ప్యాకెట్లు', sugar: 'చక్కెర ప్యాకెట్లు', oil: 'నూనె బాటిళ్లు', soap: 'సబ్బులు', atta: 'గోధుమ పిండి ప్యాకెట్లు', dal: 'పప్పు ప్యాకెట్లు', salt: 'ఉప్పు ప్యాకెట్లు', tea: 'టీ ప్యాకెట్లు', milk: 'పాల ప్యాకెట్లు', biscuit: 'బిస్కెట్ ప్యాకెట్లు', egg: 'గుడ్లు', chilli: 'కారం ప్యాకెట్లు', turmeric: 'పసుపు ప్యాకెట్లు', shampoo: 'షాంపూ ప్యాకెట్లు', toothpaste: 'టూత్‌పేస్ట్‌లు', detergent: 'డిటర్జెంట్ ప్యాకెట్లు' },
   },
 };
